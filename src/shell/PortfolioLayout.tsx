@@ -50,14 +50,9 @@ export function PortfolioLayout() {
         },
     ]
 
-    const user = {
-        name: 'Demo User',
-    }
-
     return (
         <AppShell
             navigationItems={navigationItems}
-            user={user}
             onNavigate={(href) => navigate(href)}
             onHireMe={() => window.open('resume.html', '_blank', 'noopener,noreferrer')}
         >

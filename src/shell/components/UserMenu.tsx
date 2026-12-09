@@ -8,18 +8,20 @@ interface UserMenuProps {
 export function UserMenu({ user, onHireMe }: UserMenuProps) {
     return (
         <div className="flex items-center gap-4">
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 border-2 border-stone-900 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 shadow-[2px_2px_0px_0px_rgba(28,25,23,1)]">
-                <div className="w-6 h-6 rounded-full bg-fuchsia-400 border border-stone-900 flex items-center justify-center overflow-hidden">
-                    {user?.avatarUrl ? (
-                        <img src={user.avatarUrl} alt={user.name} className="w-full h-full object-cover" />
-                    ) : (
-                        <User className="w-4 h-4 text-stone-900" />
-                    )}
+            {user && (
+                <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 border-2 border-stone-900 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 shadow-[2px_2px_0px_0px_rgba(28,25,23,1)]">
+                    <div className="w-6 h-6 rounded-full bg-fuchsia-400 border border-stone-900 flex items-center justify-center overflow-hidden">
+                        {user?.avatarUrl ? (
+                            <img src={user.avatarUrl} alt={user.name} className="w-full h-full object-cover" />
+                        ) : (
+                            <User className="w-4 h-4 text-stone-900" />
+                        )}
+                    </div>
+                    <span className="text-xs font-heading font-black uppercase tracking-tight">
+                        {user?.name || 'Portfolio Visitor'}
+                    </span>
                 </div>
-                <span className="text-xs font-heading font-black uppercase tracking-tight">
-                    {user?.name || 'Portfolio Visitor'}
-                </span>
-            </div>
+            )}
 
             <a
                 href="resume.html"
