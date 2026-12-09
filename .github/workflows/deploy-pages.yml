@@ -32,7 +32,7 @@ jobs:
           node-version: '22'
           cache: pnpm
       - run: pnpm install --frozen-lockfile --ignore-scripts
-      - run: node --test scripts/update-jobs.test.js
+      - run: node --experimental-strip-types --test scripts/update-jobs.test.js scripts/altitude-sync.test.js
       - name: Refresh public employer postings
         run: |
           if ! pnpm update-jobs; then

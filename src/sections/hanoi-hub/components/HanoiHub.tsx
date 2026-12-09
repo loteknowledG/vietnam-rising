@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import type { HanoiHubProps } from '@/../product/sections/hanoi-hub/types'
 import { BuildingCoreHanoi } from './BuildingCoreHanoi'
 import { JobFloorHanoi } from './JobFloorHanoi'
@@ -16,16 +15,6 @@ export function HanoiHub({
     // For a literal ascent (Ground at bottom, Summit at top), 
     // we want jobs sorted DESCENDING so they stack correctly in the DOM.
     const ascendingJobs = [...jobs].sort((a, b) => b.floorNumber - a.floorNumber)
-
-    // We no longer force scroll to bottom here, as PortfolioLayout handles altitude sync.
-    // However, we want to ensure that if a user LANDS on Hanoi directly at /hanoi, 
-    // they start at the bottom (Lobby).
-    useEffect(() => {
-        const isInternalNavigation = window.history.length > 1;
-        if (!isInternalNavigation) {
-            window.scrollTo(0, document.body.scrollHeight);
-        }
-    }, [])
 
     return (
         <div className="relative min-h-screen bg-stone-50 dark:bg-stone-950 overflow-x-hidden flex flex-col-reverse">

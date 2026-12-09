@@ -6,6 +6,7 @@ import { useJobBoard, JobFeedStatus, employerPlatforms, openJobSource } from '@/
 export default function HCMCHubPreview() {
     const city = data.city as unknown as City
     const board = useJobBoard(city, false)
+    if (!board.snapshot && !board.error) return <JobFeedStatus board={board} />
     return (
         <>
             <JobFeedStatus board={board} />

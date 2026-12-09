@@ -1,6 +1,13 @@
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { AppShell } from './components/AppShell'
+import { JobSnapshotContext, useJobSnapshot } from '@/lib/job-board'
+import { altitudeFromScroll, initialAltitude, scrollFromAltitude } from '@/lib/altitude-sync'
+
+function scrollRange() {
+    const root = document.scrollingElement ?? document.documentElement
+    return Math.max(0, root.scrollHeight - root.clientHeight)
+}
 
 /**
  * PortfolioLayout
@@ -9,28 +16,48 @@ import { AppShell } from './components/AppShell'
 export function PortfolioLayout() {
     const location = useLocation()
     const navigate = useNavigate()
-    const scrollPosRef = useRef<number>(0)
+    const snapshotState = useJobSnapshot()
+    const ready = Boolean(snapshotState.snapshot || snapshotState.error)
+    const altitudeRef = useRef<number | null>(null)
+    const restoredPathRef = useRef<string | null>(null)
+    const trackingRef = useRef(false)
 
-    // Track scroll position
-    useEffect(() => {
-        const handleScroll = () => {
-            scrollPosRef.current = window.scrollY
+    // This shell owns restoration, including history navigation. Do not let
+    // the browser restore raw pixels from a previous, differently sized city.
+    useLayoutEffect(() => {
+        const previous = window.history.scrollRestoration
+        window.history.scrollRestoration = 'manual'
+        const track = () => {
+            if (trackingRef.current) {
+                altitudeRef.current = altitudeFromScroll(window.scrollY, scrollRange(), altitudeRef.current ?? 1)
+            }
         }
-        window.addEventListener('scroll', handleScroll)
-        return () => window.removeEventListener('scroll', handleScroll)
+        window.addEventListener('scroll', track, { passive: true })
+        return () => {
+            window.removeEventListener('scroll', track)
+            window.history.scrollRestoration = previous
+        }
     }, [])
 
-    // Restore scroll position on route change (Sync Navigation)
-    useEffect(() => {
-        // Small timeout to allow the new route content to render/resize
-        const timer = setTimeout(() => {
-            window.scrollTo({
-                top: scrollPosRef.current,
-                behavior: 'auto'
-            })
-        }, 10)
-        return () => clearTimeout(timer)
-    }, [location.pathname])
+    // The single shared snapshot is already rendered in the destination
+    // before this layout effect runs. No timeout, no second city scroll owner.
+    useLayoutEffect(() => {
+        trackingRef.current = ready
+        if (!ready || restoredPathRef.current === location.pathname) return
+        const altitude = altitudeRef.current ?? initialAltitude(location.pathname)
+        window.scrollTo({ top: scrollFromAltitude(altitude, scrollRange()), behavior: 'instant' })
+        altitudeRef.current = altitude
+        restoredPathRef.current = location.pathname
+    }, [location.pathname, ready])
+
+    function navigateAtAltitude(href: string) {
+        if (href === location.pathname) return
+        if (trackingRef.current) {
+            altitudeRef.current = altitudeFromScroll(window.scrollY, scrollRange(), altitudeRef.current ?? 1)
+        }
+        trackingRef.current = false
+        navigate(href)
+    }
 
     const navigationItems = [
         {
@@ -53,11 +80,13 @@ export function PortfolioLayout() {
     return (
         <AppShell
             navigationItems={navigationItems}
-            onNavigate={(href) => navigate(href)}
+            onNavigate={navigateAtAltitude}
             onHireMe={() => window.open('resume.html', '_blank', 'noopener,noreferrer')}
         >
             <div className="flex-1">
-                <Outlet />
+                <JobSnapshotContext.Provider value={snapshotState}>
+                    <Outlet />
+                </JobSnapshotContext.Provider>
             </div>
         </AppShell>
     )

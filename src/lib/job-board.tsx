@@ -1,14 +1,17 @@
-import { useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
 import type { Job } from '@/../product/sections/hcmc-hub/types'
 
 type Snapshot = { generatedAt: string; source: string; jobs: Array<Job & { city: string }> }
 type City = { id: string; totalFloors: number; queueSize?: number }
 export const employerPlatforms = [{ id: 'smartrecruiters', name: 'Employer career sites', url: 'https://jobs.smartrecruiters.com/' }]
 
-export function useJobBoard(city: City, ascending = false) {
+export const JobSnapshotContext = createContext<{ snapshot: Snapshot | null; error: boolean } | null>(null)
+
+export function useJobSnapshot(enabled = true) {
     const [snapshot, setSnapshot] = useState<Snapshot | null>(null)
     const [error, setError] = useState(false)
     useEffect(() => {
+        if (!enabled) return
         const controller = new AbortController()
         fetch(new URL(import.meta.env.BASE_URL + 'data/job-board.json', document.baseURI), { signal: controller.signal, cache: 'no-cache' })
             .then(res => {
@@ -21,7 +24,14 @@ export function useJobBoard(city: City, ascending = false) {
             })
             .catch(() => { if (!controller.signal.aborted) setError(true) })
         return () => controller.abort()
-    }, [])
+    }, [enabled])
+    return { snapshot, error }
+}
+
+export function useJobBoard(city: City, ascending = false) {
+    const shared = useContext(JobSnapshotContext)
+    const local = useJobSnapshot(!shared)
+    const { snapshot, error } = shared ?? local
     const jobs = (snapshot?.jobs ?? []).filter(job => job.city === city.id)
         .sort((a,b) => Date.parse(b.postedDate) - Date.parse(a.postedDate))
         .slice(0, Math.min(city.queueSize ?? 25, city.totalFloors))

@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import type { DaNangHubProps } from '@/../product/sections/danang-hub/types'
 import { BuildingCoreDaNang } from './BuildingCoreDaNang'
 import { JobFloorDaNang } from './JobFloorDaNang'
@@ -16,14 +15,6 @@ export function DaNangHub({
     // For a literal ascent (Ground at bottom, Summit at top), 
     // we want jobs sorted DESCENDING so they stack correctly in the DOM.
     const ascendingJobs = [...jobs].sort((a, b) => b.floorNumber - a.floorNumber)
-
-    // Smart scroll: Only scroll to bottom if entering for the first time
-    useEffect(() => {
-        const isInternalNavigation = window.history.length > 1;
-        if (!isInternalNavigation) {
-            window.scrollTo(0, document.body.scrollHeight);
-        }
-    }, [])
 
     return (
         <div className="relative min-h-screen bg-stone-50 dark:bg-stone-950 overflow-x-hidden flex flex-col-reverse">
