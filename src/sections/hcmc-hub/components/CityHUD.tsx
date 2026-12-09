@@ -28,7 +28,7 @@ export function CityHUD({ cityName, jobCount, activeSkyscraper, persistedCount, 
                     <div>
                         <div className="flex items-center gap-1 mb-1">
                             <Database className="w-3 h-3 text-lime-400" />
-                            <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-stone-400">REACT ROLES</span>
+                            <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-stone-400">TECH ROLES</span>
                         </div>
                         <div className="text-xl font-heading font-black leading-none">{jobCount}</div>
                         <div className="mt-1 text-[11px] text-stone-400 font-mono">

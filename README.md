@@ -1,66 +1,30 @@
-# Vietnam Job Board — Design OS Playground
+# Vietnam Rising
 
-This repository is a design-first job board showcasing listings for Vietnam's three major cities: Hanoi, Da Nang, and Ho Chi Minh City.
+Design-first interactive job board for Ho Chi Minh City, Hanoi and Da Nang. Each city uses a CSS-built skyscraper, tactile job cards and a distinct visual identity.
 
-- **Cities:** Hanoi, Da Nang, Ho Chi Minh City
-- **Visuals:** Each city's page uses a CSS-drawn silhouette of that city's tallest skyscraper as a background image, creating a bold backdrop for listings.
-- **Design:** Neubrutal aesthetic — heavy edges, high-contrast blocks, and tactile UI elements.
-- **Data collection:** Job listings are screen-scraped from public job sites using Puppeteer (headless Chromium).
-- **Scraper hosting:** Scraping jobs run as containerized services on Google Cloud Run.
+Live application: https://loteknowledg.github.io/vietnam-rising/#/hcmc
 
-The project includes pre-generated XML feed files (for example `ho-chi-minh-city-metropolitan-area.xml`) used by the local previews and components under `src/sections/`.
+## Development
 
-Quick start (development):
-
-# Vietnam Job Board — Design OS Playground
-
-This repository is a design-first job board showcasing listings for Vietnam's three major cities: Hanoi, Da Nang, and Ho Chi Minh City.
-
-- **Cities:** Hanoi, Da Nang, Ho Chi Minh City
-- **Visuals:** Each city's page uses a CSS-drawn silhouette of that city's tallest skyscraper as a background image, creating a bold backdrop for listings.
-- **Design:** Neubrutal aesthetic — heavy edges, high-contrast blocks, and tactile UI elements.
-- **Data collection:** Job listings are screen-scraped from public job sites using Playwright (headless Chromium).
-- **Scraper hosting:** Scraping jobs are intended to run as local scripts or containerized jobs in CI/cloud.
-
-The project includes pre-generated XML feed files (for example `ho-chi-minh-city-metropolitan-area.xml`) used by the local previews and components under `src/sections/`.
-
-Quick start (development):
-
-```powershell
-pnpm install
+```sh
+pnpm install --frozen-lockfile
+pnpm update-jobs
 pnpm dev
 ```
 
-If you want the scrapers to run, see `tools/linkedin-scraper` (Playwright) or the `cloud-functions` folder for previous Puppeteer experiments. The scrapers are typically run locally or in CI and write static XML/RSS files that the site consumes.
+`pnpm update-jobs` retrieves published technology and game-development listings from selected employer career sites via the public SmartRecruiters Posting API. The script filters by actual Vietnam city, verifies active public posting details, preserves the employer's release timestamp and links to the original listing. The board is a curated selection, not a comprehensive search of every employer.
 
-Live preview: https://loteknowledg.github.io/vietnam-rising-design-os/#/hcmc
+The generated `public/data/job-board.json` contains the data and its retrieval timestamp. The application loads this static snapshot using the configured Vite base path, including on GitHub Pages. It marks snapshots older than 48 hours as archived. A failed refresh does not overwrite the last good snapshot. It never inserts sample jobs or invents posting dates.
 
-## Jamstack workflow
+## Verification and publishing
 
-This site uses a simple Jamstack workflow to produce and publish static job listing pages:
+```sh
+node --test scripts/update-jobs.test.js
+pnpm build
+```
 
-- Scraping: a Playwright-based scraper (located in `tools/linkedin-scraper`) collects job listings and writes static XML/RSS files (for example `ho-chi-minh-city-metropolitan-area.xml`).
-- Commit-based publishing: the generated XML files are committed to the repository. A push to `main` triggers a GitHub Actions workflow that builds the site and publishes the `dist` folder to GitHub Pages (see `.github/workflows/deploy-pages.yml`).
-- Local-first: run the scraper locally, inspect the generated XML, then commit and push to update the public site without any server-side rendering.
+The GitHub Pages workflow refreshes the data and builds the static application on pushes to main, once daily at 06:00 UTC, and on manual dispatch. If retrieval fails, the committed dated snapshot is used. GitHub Pages must use GitHub Actions as the publishing source.
 
-Security & hygiene
+Earlier RSS and scraper assets remain in the repository as historical development references. The active workflow does not require LinkedIn credentials, browser automation or a paid RSS service.
 
-- Do not commit runtime browser profiles or credentials. The repository ignores the scraper runtime artifacts (`tools/linkedin-scraper/.auth`, `*.pma`, `cookies.json`) — keep them local and out of source control.
-- For scheduled runs, execute the Playwright job in a trusted CI or cloud environment and commit only the generated static output.
-
-This approach keeps the public site static, easy to host (GitHub Pages), and simple to update by changing committed files.
-
-## Automating with GitHub Actions
-
-You can fully automate scraping, committing generated feeds, and publishing the static site with GitHub Actions. Below is a concise overview of recommended patterns and an example workflow snippet you can adapt.
-
-Patterns
-- Scheduled scraper + commit: run the Playwright scraper on a schedule (cron), write XML/RSS files into the repo, commit and push the changes. A push to `main` then triggers the Pages build-and-deploy workflow.
-- Split responsibilities: run scraping in one workflow and publishing in another. This avoids long-running singular jobs and keeps logs focused.
-- Credentials & secrets: store any required credentials or personal access tokens (PAT) in repository secrets (Settings → Secrets). Do NOT commit credentials to the repo.
-
-Important notes
-- Triggering: commits pushed with the `GITHUB_TOKEN` will generally NOT trigger other workflows. If you want the push produced by the scraper to immediately trigger the Pages workflow, use a PAT stored in a secret (e.g. `PERSONAL_TOKEN`) when pushing changes.
-- Commit hygiene: avoid committing browser profiles or session cookies. Keep those files in `.gitignore` (the repo already ignores `tools/linkedin-scraper/.auth`, `*.pma`, and `cookies.json`).
-- Legal and rate limits: respect site terms of service and rate limits. If scheduling frequent scrapes, add appropriate delays and monitor for blocking.
-
+Data source: https://developers.smartrecruiters.com/docs/posting-api

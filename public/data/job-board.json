@@ -1,0 +1,683 @@
+{
+  "generatedAt": "2026-12-09T20:41:16.929Z",
+  "source": "SmartRecruiters public employer postings",
+  "counts": {
+    "hcmc": 25,
+    "hanoi": 14,
+    "danang": 3
+  },
+  "jobs": [
+    {
+      "id": "sr-744000166131709",
+      "title": "Senior Software Engineer, Backend",
+      "company": "Grab",
+      "salary": "See listing",
+      "location": "HCMC",
+      "postedDate": "2026-12-09T06:32:03.519Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Grab/744000166131709-senior-software-engineer-backend",
+      "city": "hcmc",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Associate"
+    },
+    {
+      "id": "sr-744000166117894",
+      "title": "3D Animator (Middle/Senior)",
+      "company": "Gameloft",
+      "salary": "See listing",
+      "location": "Ho Chi Minh City",
+      "postedDate": "2026-12-09T02:51:01.576Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Gameloft/744000166117894-3d-animator-middle-senior-",
+      "city": "hcmc",
+      "officeAttributes": {
+        "vibe": "Hybrid",
+        "occupancy": ""
+      },
+      "details": "Full-time · Mid-Senior Level · ART & VIDEO"
+    },
+    {
+      "id": "sr-744000166105761",
+      "title": "AI Engineer Intern (Project: Talking Toy)",
+      "company": "Gameloft",
+      "salary": "See listing",
+      "location": "Ho Chi Minh City",
+      "postedDate": "2026-12-09T01:49:55.703Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Gameloft/744000166105761-ai-engineer-intern-project-talking-toy-",
+      "city": "hcmc",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Intern · Internship · GAME PROGRAMMING"
+    },
+    {
+      "id": "sr-744000166109525",
+      "title": "[SO] IT Security Consultant",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Thành phố Hồ Chí Minh",
+      "postedDate": "2026-12-09T01:42:41.422Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000166109525--so-it-security-consultant",
+      "city": "hcmc",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Associate"
+    },
+    {
+      "id": "sr-744000165952804",
+      "title": "[BD] SAP O2C Functional Consultant",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Ho Chi Minh",
+      "postedDate": "2026-12-08T10:39:51.391Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000165952804--bd-sap-o2c-functional-consultant",
+      "city": "hcmc",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Associate"
+    },
+    {
+      "id": "sr-744000165920789",
+      "title": "AI Engineer Intern (6-month fulltime Internship)",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Ho Chi Minh",
+      "postedDate": "2026-12-08T07:52:52.916Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000165920789-ai-engineer-intern-6-month-fulltime-internship-",
+      "city": "hcmc",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Intern · Internship"
+    },
+    {
+      "id": "sr-744000165918639",
+      "title": "[BGSV] 30 Fresher Embedded Software Engineers (C/C++)",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Ho Chi Minh",
+      "postedDate": "2026-12-08T07:42:30.450Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000165918639--bgsv-30-fresher-embedded-software-engineers-c-c-",
+      "city": "hcmc",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Associate"
+    },
+    {
+      "id": "sr-744000165917475",
+      "title": "[BGSV] 30 Fresher Embedded Software Engineers (C/C++)",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Ho Chi Minh",
+      "postedDate": "2026-12-08T07:42:00.974Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000165917475--bgsv-30-fresher-embedded-software-engineers-c-c-",
+      "city": "hcmc",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Associate"
+    },
+    {
+      "id": "sr-744000165910779",
+      "title": "[IT Delivery Center] Database Administrator (new position)",
+      "company": "Eurofins",
+      "salary": "See listing",
+      "location": "Ho Chi Minh City",
+      "postedDate": "2026-12-08T06:14:53.077Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000165910779--it-delivery-center-database-administrator-new-position-",
+      "city": "hcmc",
+      "officeAttributes": {
+        "vibe": "Hybrid",
+        "occupancy": ""
+      },
+      "details": "Full-time · Mid-Senior Level · IT"
+    },
+    {
+      "id": "sr-744000165902309",
+      "title": "[QMM] Admin Intern (Quality Management Team)",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Ho Chi Minh",
+      "postedDate": "2026-12-08T03:41:46.636Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000165902309--qmm-admin-intern-quality-management-team-",
+      "city": "hcmc",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Associate"
+    },
+    {
+      "id": "sr-744000165900459",
+      "title": "[Internship] AI & Automation Intern",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Thu Duc City",
+      "postedDate": "2026-12-08T03:05:23.594Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000165900459--internship-ai-automation-intern",
+      "city": "hcmc",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Intern · Internship"
+    },
+    {
+      "id": "sr-744000165697419",
+      "title": "[EPC2] Embedded Software Engineer Intern",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Ho Chi Minh",
+      "postedDate": "2026-12-07T08:59:55.882Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000165697419--epc2-embedded-software-engineer-intern",
+      "city": "hcmc",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Internship"
+    },
+    {
+      "id": "sr-744000165694465",
+      "title": "[EPC1] Embedded Software Engineer Intern",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Ho Chi Minh",
+      "postedDate": "2026-12-07T08:59:19.895Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000165694465--epc1-embedded-software-engineer-intern",
+      "city": "hcmc",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Internship"
+    },
+    {
+      "id": "sr-744000165695734",
+      "title": "[ETA] Embedded Software Engineer Intern",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Ho Chi Minh",
+      "postedDate": "2026-12-07T08:58:16.372Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000165695734--eta-embedded-software-engineer-intern",
+      "city": "hcmc",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Internship"
+    },
+    {
+      "id": "sr-744000165640849",
+      "title": "[Internship Program Q1 2027] Embedded Software Engineer Intern (C/C++/Linux)",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Ho Chi Minh",
+      "postedDate": "2026-12-07T03:00:50.225Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000165640849--internship-program-q1-2027-embedded-software-engineer-intern-c-c-linux-",
+      "city": "hcmc",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Associate"
+    },
+    {
+      "id": "sr-744000165159899",
+      "title": "[Tan Phu, HCM] AN Lab Intern (Typist)",
+      "company": "Eurofins",
+      "salary": "See listing",
+      "location": "Ho Chi Minh",
+      "postedDate": "2026-12-04T02:12:31.262Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000165159899--tan-phu-hcm-an-lab-intern-typist-",
+      "city": "hcmc",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Internship · Testing & Laboratory"
+    },
+    {
+      "id": "sr-744000164994730",
+      "title": "[BD] AI Harness Software Engineer",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Thành phố Hồ Chí Minh",
+      "postedDate": "2026-12-03T10:07:10.281Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000164994730--bd-ai-harness-software-engineer",
+      "city": "hcmc",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Associate"
+    },
+    {
+      "id": "sr-744000164986785",
+      "title": "AI Engineer Intern",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Ho Chi Minh",
+      "postedDate": "2026-12-03T09:22:27.909Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000164986785-ai-engineer-intern",
+      "city": "hcmc",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Internship"
+    },
+    {
+      "id": "sr-744000164987409",
+      "title": "DevOps Engineer Intern",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Ho Chi Minh",
+      "postedDate": "2026-12-03T09:22:10.867Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000164987409-devops-engineer-intern",
+      "city": "hcmc",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Internship"
+    },
+    {
+      "id": "sr-744000164965819",
+      "title": "[SO] IT Security Governance Intern",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Thành phố Hồ Chí Minh",
+      "postedDate": "2026-12-03T07:31:30.077Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000164965819--so-it-security-governance-intern",
+      "city": "hcmc",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Associate"
+    },
+    {
+      "id": "sr-744000164943037",
+      "title": "[IT Delivery Center] IT Infrastructure & Application Support Engineer",
+      "company": "Eurofins",
+      "salary": "See listing",
+      "location": "Ho Chi Minh City",
+      "postedDate": "2026-12-03T02:26:29.785Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000164943037--it-delivery-center-it-infrastructure-application-support-engineer",
+      "city": "hcmc",
+      "officeAttributes": {
+        "vibe": "Hybrid",
+        "occupancy": ""
+      },
+      "details": "Full-time · Mid-Senior Level · IT"
+    },
+    {
+      "id": "sr-744000164752264",
+      "title": "[BD] Senior Application Packaging Engineer",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Ho Chi Minh",
+      "postedDate": "2026-12-02T09:32:50.229Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000164752264--bd-senior-application-packaging-engineer",
+      "city": "hcmc",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Mid-Senior Level"
+    },
+    {
+      "id": "sr-744000164730319",
+      "title": "[EMC] 5 Automotive Diagnostic Software Engineer",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Ho Chi Minh",
+      "postedDate": "2026-12-02T06:59:07.794Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000164730319--emc-5-automotive-diagnostic-software-engineer-",
+      "city": "hcmc",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Associate"
+    },
+    {
+      "id": "sr-744000164721839",
+      "title": "[Internship] IT Operations & Low-code Developer Intern",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Thành phố Hồ Chí Minh",
+      "postedDate": "2026-12-02T04:50:40.926Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000164721839--internship-it-operations-low-code-developer-intern",
+      "city": "hcmc",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Intern · Internship"
+    },
+    {
+      "id": "sr-744000164502939",
+      "title": "[SX/EIT-MM] SAP GTS Consultant",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Thành phố Hồ Chí Minh",
+      "postedDate": "2026-12-01T08:49:06.190Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000164502939--sx-eit-mm-sap-gts-consultant",
+      "city": "hcmc",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Associate"
+    },
+    {
+      "id": "sr-744000165687349",
+      "title": "Assistant Executive Housekeeper",
+      "company": "AccorHotel",
+      "salary": "See listing",
+      "location": "Hanoi",
+      "postedDate": "2026-12-07T07:59:31.682Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/AccorHotel/744000165687349-assistant-executive-housekeeper",
+      "city": "hanoi",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Mid-Senior Level"
+    },
+    {
+      "id": "sr-744000165018169",
+      "title": "[BST] Embedded Software Intern",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Hanoi",
+      "postedDate": "2026-12-03T11:54:09.000Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000165018169--bst-embedded-software-intern",
+      "city": "hanoi",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Internship"
+    },
+    {
+      "id": "sr-744000165018059",
+      "title": "Data Engineer Intern",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Hanoi",
+      "postedDate": "2026-12-03T11:53:32.843Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000165018059-data-engineer-intern",
+      "city": "hanoi",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Internship"
+    },
+    {
+      "id": "sr-744000165015566",
+      "title": "[BD] AI Harness Software Engineer",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Hanoi",
+      "postedDate": "2026-12-03T11:39:12.320Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000165015566--bd-ai-harness-software-engineer",
+      "city": "hanoi",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Associate"
+    },
+    {
+      "id": "sr-744000163812900",
+      "title": "[BSV] Embedded Software Intern (C/C++, Modeling Language)",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Hanoi",
+      "postedDate": "2026-11-26T07:10:06.632Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000163812900--bsv-embedded-software-intern-c-c-modeling-language-",
+      "city": "hanoi",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Internship"
+    },
+    {
+      "id": "sr-744000162666349",
+      "title": "[Internship Program Q1 2027] Embedded Software Intern (C/C++)",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Hanoi",
+      "postedDate": "2026-11-20T07:17:50.082Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000162666349--internship-program-q1-2027-embedded-software-intern-c-c-",
+      "city": "hanoi",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Internship"
+    },
+    {
+      "id": "sr-744000161755079",
+      "title": "[BD] SAP FI Application Support Consultant",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Hanoi",
+      "postedDate": "2026-11-16T09:12:44.579Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000161755079--bd-sap-fi-application-support-consultant",
+      "city": "hanoi",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Associate"
+    },
+    {
+      "id": "sr-744000156475673",
+      "title": "[ESC] Automotive AUTOSAR Base SW Developer",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Hanoi",
+      "postedDate": "2026-10-20T07:31:38.060Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000156475673--esc-automotive-autosar-base-sw-developer",
+      "city": "hanoi",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Associate"
+    },
+    {
+      "id": "sr-744000151756059",
+      "title": "[EMC] 5 Automotive Diagnostic Software Engineer (Joining Bonus)",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Ha Noi",
+      "postedDate": "2026-09-25T03:37:24.676Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000151756059--emc-5-automotive-diagnostic-software-engineer-joining-bonus-",
+      "city": "hanoi",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Associate"
+    },
+    {
+      "id": "sr-744000143758952",
+      "title": "[EDA] Intern for Embedded Software",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Hanoi",
+      "postedDate": "2026-08-17T07:26:50.947Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000143758952--eda-intern-for-embedded-software",
+      "city": "hanoi",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Internship"
+    },
+    {
+      "id": "sr-744000107442950",
+      "title": "[Ha Noi] Inspector",
+      "company": "Eurofins",
+      "salary": "See listing",
+      "location": "Hanoi",
+      "postedDate": "2026-02-05T04:29:50.157Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Eurofins/744000107442950--ha-noi-inspector",
+      "city": "hanoi",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Executive · Consulting & Operational Excellence"
+    },
+    {
+      "id": "sr-744000101802791",
+      "title": "[EMC] Embedded Software Project Manager – Chinese Speaking",
+      "company": "Bosch Group",
+      "salary": "See listing",
+      "location": "Hanoi",
+      "postedDate": "2026-01-06T09:11:07.659Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/BoschGroup/744000101802791--emc-embedded-software-project-manager-chinese-speaking",
+      "city": "hanoi",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Associate"
+    },
+    {
+      "id": "sr-744000096778096",
+      "title": "Inspector_IS HAN",
+      "company": "SGS",
+      "salary": "See listing",
+      "location": "Cầu Giấy",
+      "postedDate": "2025-12-03T09:45:16.866Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SGS/744000096778096-inspector-is-han",
+      "city": "hanoi",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Associate · Inspection and Field Testing"
+    },
+    {
+      "id": "sr-744000091195295",
+      "title": "Inspector_IS HAN",
+      "company": "SGS",
+      "salary": "See listing",
+      "location": "Cầu Giấy",
+      "postedDate": "2025-11-01T04:06:59.697Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/SGS/744000091195295-inspector-is-han",
+      "city": "hanoi",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Associate · Inspection and Field Testing"
+    },
+    {
+      "id": "sr-744000163140529",
+      "title": "Junior 2D Artist",
+      "company": "Ubisoft",
+      "salary": "See listing",
+      "location": "Da Nang",
+      "postedDate": "2026-11-23T05:13:25.946Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Ubisoft2/744000163140529-junior-2d-artist",
+      "city": "danang",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Entry Level · Ubisoft"
+    },
+    {
+      "id": "sr-744000159287759",
+      "title": "Dev Tester",
+      "company": "Ubisoft",
+      "salary": "See listing",
+      "location": "Da Nang",
+      "postedDate": "2026-11-03T02:15:55.872Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Ubisoft2/744000159287759-dev-tester",
+      "city": "danang",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Full-time · Entry Level · Ubisoft"
+    },
+    {
+      "id": "sr-744000154392949",
+      "title": "VFX Artist Intern",
+      "company": "Ubisoft",
+      "salary": "See listing",
+      "location": "Da Nang",
+      "postedDate": "2026-10-08T09:49:25.733Z",
+      "platformId": "smartrecruiters",
+      "sourceUrl": "https://jobs.smartrecruiters.com/Ubisoft2/744000154392949-vfx-artist-intern",
+      "city": "danang",
+      "officeAttributes": {
+        "vibe": "On-site",
+        "occupancy": ""
+      },
+      "details": "Intern · Internship · Ubisoft"
+    }
+  ]
+}

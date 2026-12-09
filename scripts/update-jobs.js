@@ -1,176 +1,94 @@
 #!/usr/bin/env node
-/*
-  scripts/update-jobs.js
+// Refresh public, published employer listings without login, scraping or paid feeds.
+import { mkdir, writeFile, rename } from 'node:fs/promises'
+import { pathToFileURL } from 'node:url'
+import { resolve } from 'node:path'
 
-  Convenience wrapper to update job feeds and regenerate `data/job-links.json`.
-  - If LINKEDIN_EMAIL + LINKEDIN_PASS are present, runs the Playwright LinkedIn scraper first.
-  - Otherwise skips the scraper and runs `extract-job-links` to rebuild link index from existing XML files.
-  - Exit code is non-zero on failure.
-
-  Usage examples:
-    # run extractor only
-    node scripts/update-jobs.js
-
-    # run scraper (requires credentials in env)
-    LINKEDIN_EMAIL=you@example.com LINKEDIN_PASS=secret node scripts/update-jobs.js
-
-    # force scraper without credentials (not recommended)
-    RUN_SCRAPER=1 node scripts/update-jobs.js
-*/
-
-import { spawn } from 'child_process'
-import path from 'path'
-import fs from 'fs'
-
-function run(command, args, opts = {}) {
-  return new Promise((resolve, reject) => {
-    // Avoid `shell: true` on Windows because node executable path may contain spaces.
-    const cp = spawn(command, args, { stdio: 'inherit', shell: false, ...opts })
-    cp.on('error', reject)
-    cp.on('close', (code) => (code === 0 ? resolve() : reject(new Error(`${command} ${args.join(' ')} exited ${code}`))))
-  })
+export const companies = ['BoschGroup', 'Grab', 'Gameloft', 'Eurofins', 'NielsenIQ', 'SGS', 'AccorHotel', 'KMSTechnology1', 'Ubisoft2']
+const cityIds = ['hcmc', 'hanoi', 'danang']
+const cityNames = { hcmc: 'Ho Chi Minh City', hanoi: 'Hanoi', danang: 'Da Nang' }
+const normalize = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase()
+export function cityFor(location) {
+  if (String(location?.country).toLowerCase() !== 'vn') return null
+  const s = normalize(location.city + ' ' + (location.region ?? ''))
+  if (/ho chi minh|hcmc|saigon|sai gon|thu duc|\bhcm\b/.test(s)) return 'hcmc'
+  if (/ha noi|hanoi/.test(s)) return 'hanoi'
+  if (/da nang|danang/.test(s)) return 'danang'
+  return null
 }
-
-async function main() {
-  const cwd = process.cwd()
-  const linkedinEmail = process.env.LINKEDIN_EMAIL
-  const linkedinPass = process.env.LINKEDIN_PASS
-  const runScraperFlag = process.env.RUN_SCRAPER === '1'
-
-  const scraperAvailable = linkedinEmail && linkedinPass
-
-  try {
-    if (scraperAvailable || runScraperFlag) {
-      console.log('\n=> Running LinkedIn RSS scraper (scripts/linkedin-rss.js)')
-      // This may require Playwright browsers installed and valid credentials
-      await run(process.execPath, [path.join(cwd, 'scripts', 'linkedin-rss.js')], { env: process.env })
-    } else {
-      console.log('\n=> Skipping scraper (set LINKEDIN_EMAIL & LINKEDIN_PASS to enable)')
-    }
-
-    console.log('\n=> Rebuilding job-links index (scripts/extract-job-links.js)')
-    await run(process.execPath, [path.join(cwd, 'scripts', 'extract-job-links.js')])
-    // --- New: fetch configured RSS feeds and cache them under public/rss ---
-    try {
-      const feedsDataPath = path.join(cwd, 'product', 'sections', 'hcmc-hub', 'data.json')
-      const feedsText = await fs.promises.readFile(feedsDataPath, 'utf8')
-      const feedDataRaw = JSON.parse(feedsText)
-      const feedUrls = (feedDataRaw?.feedUrls) ?? []
-
-      if (feedUrls.length > 0) {
-        const outDir = path.join(cwd, 'public', 'rss')
-        await fs.promises.mkdir(outDir, { recursive: true })
-
-        const localFiles = []
-        for (let i = 0; i < feedUrls.length; i++) {
-          const url = feedUrls[i]
-          try {
-            const filename = `hcmc-${i + 1}.xml`
-            const outPath = path.join(outDir, filename)
-
-            if (typeof url === 'string' && url.startsWith('/')) {
-              // Local repo file (served by dev server at same path) — copy directly.
-              const localPath = path.join(cwd, url.replace(/^\//, ''))
-              console.log(`=> Copying local feed ${localPath} -> ${outPath}`)
-              const exists = await fs.promises.stat(localPath).then(() => true).catch(() => false)
-              if (!exists) {
-                console.warn(`  - local feed not found: ${localPath}`)
-                continue
-              }
-              const txt = await fs.promises.readFile(localPath, 'utf8')
-              await fs.promises.writeFile(outPath, txt, 'utf8')
-              localFiles.push(`/rss/${filename}`)
-              console.log(`  - cached local feed to public/rss/${filename}`)
-              continue
-            }
-
-            console.log(`=> Fetching feed ${url}`)
-            const res = await fetch(url)
-            if (!res.ok) {
-              console.warn(`  - feed fetch failed: ${res.status} ${res.statusText}`)
-              continue
-            }
-            const text = await res.text()
-            await fs.promises.writeFile(outPath, text, 'utf8')
-            localFiles.push(`/rss/${filename}`)
-            console.log(`  - cached to public/rss/${filename}`)
-          } catch (err) {
-            console.warn('  - failed to fetch or copy feed', url, err.message)
-          }
-        }
-
-        if (localFiles.length > 0) {
-          await fs.promises.writeFile(path.join(outDir, 'feeds.json'), JSON.stringify(localFiles, null, 2), 'utf8')
-          console.log('  - wrote public/rss/feeds.json')
-
-          // --- Build persisted jobs JSON from cached RSS files (one per city/feed group) ---
-          try {
-            const jobsOutPath = path.join(cwd, 'public', 'data', 'live-jobs.json')
-            await fs.promises.mkdir(path.dirname(jobsOutPath), { recursive: true })
-
-            const allJobs = []
-            for (const f of localFiles) {
-              // localFiles entries are URLs like `/rss/hcmc-1.xml` — try multiple candidate paths
-              const candidate1 = path.join(cwd, f.replace(/^[\\/]/, ''))
-              const candidate2 = path.join(cwd, 'public', f.replace(/^\/+/, ''))
-              const filePath = (await fs.promises.stat(candidate1).then(() => candidate1).catch(() => null)) || (await fs.promises.stat(candidate2).then(() => candidate2).catch(() => null))
-
-              if (!filePath) {
-                console.warn(`  - cached RSS file missing for parsing: ${f}`)
-                continue
-              }
-
-              const xml = await fs.promises.readFile(filePath, 'utf8')
-
-              // simple regex-based parse of <item> blocks (title, link, pubDate, description)
-              const itemRe = /<item>[\s\S]*?<title>([\s\S]*?)<\/title>[\s\S]*?<link>([\s\S]*?)<\/link>[\s\S]*?(?:<pubDate>([\s\S]*?)<\/pubDate>)?[\s\S]*?(?:<description>([\s\S]*?)<\/description>)?[\s\S]*?<\/item>/gi
-              let m
-              while ((m = itemRe.exec(xml)) !== null) {
-                const title = (m[1] || '').replace(/\s+/g, ' ').trim()
-                const link = (m[2] || '').replace(/\s+/g, ' ').trim()
-                const pubDate = (m[3] || '').trim()
-                const description = (m[4] || '').trim()
-
-                allJobs.push({
-                  id: `persist-${Math.abs((link + title).split('').reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 0))}`,
-                  title,
-                  company: 'Unknown',
-                  location: '',
-                  postedDate: pubDate ? new Date(pubDate).toISOString() : new Date().toISOString(),
-                  platformId: 'linkedin',
-                  sourceUrl: link,
-                  details: description,
-                  city: 'hcmc'
-                })
-              }
-            }
-
-            // dedupe by sourceUrl, newest-first
-            const seen = new Set()
-            const deduped = allJobs
-              .sort((a, b) => new Date(b.postedDate).getTime() - new Date(a.postedDate).getTime())
-              .filter((j) => {
-                if (!j.sourceUrl) return false
-                if (seen.has(j.sourceUrl)) return false
-                seen.add(j.sourceUrl)
-                return true
-              })
-
-            await fs.promises.writeFile(jobsOutPath, JSON.stringify(deduped, null, 2), 'utf8')
-            console.log('  - wrote persisted jobs to public/data/live-jobs.json')
-          } catch (err) {
-            console.warn('  - failed to build persisted jobs JSON:', err.message)
-          }
-        }
-      }
-    } catch (err) {
-      console.warn('Failed to cache RSS feeds locally:', err.message)
-    }
-    console.log('\n✅ update-jobs completed — job-links.json regenerated')
-  } catch (err) {
-    console.error('\n❌ update-jobs failed:', err.message)
-    process.exit(1)
+export function isTech(job) {
+  const title = normalize(job.name)
+  const fn = job.function?.id ?? ''
+  if (/refer a friend|don.t see the job|talent pool|open application/i.test(title)) return false
+  return /software|developer|frontend|front.end|backend|back.end|full.stack|devops|\bcloud\b|\bdata\b|\bai\b|machine learning|security|cyber|\bqa\b|test automation|database|\bIT\b|information technology|game programmer|technical artist|ui\/ux|ui designer|ux designer|system engineer/i.test(title)
+    || fn === 'information_technology' || fn === 'quality_assurance' || (job.industry?.id === 'computer_games' && /2d artist|vfx artist|game designer|animator|dev tester/i.test(title))
+}
+async function getJson(url) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(20000), headers: { Accept: 'application/json' } })
+  if (!response.ok) throw new Error(`${response.status} ${url}`)
+  return response.json()
+}
+async function companyJobs(company) {
+  let jobs = [], offset = 0
+  for (let page = 0; page < 20; page++) {
+    const data = await getJson(`https://api.smartrecruiters.com/v1/companies/${company}/postings?country=vn&limit=100&offset=${offset}`)
+    if (!Array.isArray(data.content)) throw new Error('Invalid posting list: ' + company)
+    jobs.push(...data.content)
+    offset += data.content.length
+    if (!data.content.length || offset >= data.totalFound || data.content.length < 100) return jobs
+  }
+  throw new Error('Pagination limit reached: ' + company)
+}
+export function selectCandidates(jobs) {
+  const seen = new Set()
+  const result = []
+  for (const job of jobs.sort((a,b) => Date.parse(b.releasedDate) - Date.parse(a.releasedDate))) {
+    const city = cityFor(job.location)
+    if (!city || !isTech(job) || job.visibility !== 'PUBLIC' || !Number.isFinite(Date.parse(job.releasedDate)) || !job.name || !job.id || !job.company?.identifier) continue
+    const key = job.company.identifier + ':' + job.id
+    if (seen.has(key)) continue
+    seen.add(key)
+    result.push({ job, city })
+  }
+  return result
+}
+export function mapPosting(detail, city) {
+  if (detail.active !== true || detail.visibility !== 'PUBLIC' || cityFor(detail.location) !== city) return null
+  const url = new URL(detail.postingUrl)
+  if (url.protocol !== 'https:' || url.hostname !== 'jobs.smartrecruiters.com') return null
+  if (!Number.isFinite(Date.parse(detail.releasedDate))) return null
+  return {
+    id: 'sr-' + detail.id, title: detail.name.trim(), company: detail.company.name,
+    salary: 'See listing', location: detail.location.city || cityNames[city],
+    postedDate: new Date(detail.releasedDate).toISOString(), platformId: 'smartrecruiters',
+    sourceUrl: url.href, city, officeAttributes: {
+      vibe: detail.location.remote ? 'Remote' : detail.location.hybrid ? 'Hybrid' : 'On-site',
+      occupancy: ''
+    },
+    details: [detail.typeOfEmployment?.label, detail.experienceLevel?.label, detail.department?.label].filter(Boolean).join(' · ')
   }
 }
-
-main()
+export async function main() {
+  // A failed provider or incomplete detail fetch must not overwrite a good snapshot.
+  const lists = await Promise.all(companies.map(companyJobs))
+  const candidates = selectCandidates(lists.flat())
+  const selected = cityIds.flatMap(city => candidates.filter(x => x.city === city).slice(0, 25))
+  if (!selected.length) throw new Error('No matching tech roles; existing snapshot retained')
+  const jobs = []
+  for (let i = 0; i < selected.length; i += 5) {
+    const batch = await Promise.all(selected.slice(i, i+5).map(async ({job,city}) => {
+      const detail = await getJson(`https://api.smartrecruiters.com/v1/companies/${encodeURIComponent(job.company.identifier)}/postings/${encodeURIComponent(job.id)}`)
+      return mapPosting(detail, city)
+    }))
+    jobs.push(...batch.filter(Boolean))
+  }
+  if (!jobs.length) throw new Error('No active verified job details; existing snapshot retained')
+  const counts = Object.fromEntries(cityIds.map(city => [city, jobs.filter(j => j.city === city).length]))
+  const snapshot = { generatedAt: new Date().toISOString(), source: 'SmartRecruiters public employer postings', counts, jobs }
+  await mkdir('public/data', { recursive: true })
+  // One atomic file contains both data and freshness metadata.
+  await writeFile('public/data/job-board.json.tmp', JSON.stringify(snapshot,null,2)+'\n')
+  await rename('public/data/job-board.json.tmp','public/data/job-board.json')
+  console.log(JSON.stringify({generatedAt:snapshot.generatedAt, counts}))
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) main().catch(error => { console.error(error); process.exitCode = 1 })

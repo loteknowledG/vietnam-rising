@@ -29,7 +29,7 @@ export function HCMCHub({
                         {city.name}
                     </h1>
                     <p className="max-w-md mx-auto text-lg font-bold text-fuchsia-200 uppercase tracking-tight shadow-black drop-shadow-md">
-                        Descending through the floors of Vietnam's React development market.
+                        Descending through the floors of Vietnam's technology job market.
                     </p>
                 </div>
 
