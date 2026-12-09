@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+import { ElevatorCommand } from '@/shell/components/ElevatorCommand'
 import type { DaNangHubProps } from '@/../product/sections/danang-hub/types'
 import { BuildingCoreDaNang } from './BuildingCoreDaNang'
 import { JobFloorDaNang } from './JobFloorDaNang'
@@ -12,6 +14,7 @@ export function DaNangHub({
     jobs,
     onViewSource
 }: DaNangHubProps) {
+    const floors = useRef<HTMLDivElement>(null)
     // For a literal ascent (Ground at bottom, Summit at top), 
     // we want jobs sorted DESCENDING so they stack correctly in the DOM.
     const ascendingJobs = [...jobs].sort((a, b) => b.floorNumber - a.floorNumber)
@@ -34,10 +37,9 @@ export function DaNangHub({
                     </p>
                 </div>
 
-                {/* Ascent Indicator */}
-                <div className="absolute top-8 left-1/2 -translate-x-1/2 flex flex-col items-center">
-                    <div className="w-1 h-12 bg-cyan-400 border border-cyan-400 animate-bounce mb-2" />
-                    <span className="text-[10px] font-mono font-black uppercase animate-pulse text-cyan-400">SCROLL UP TO ASCEND</span>
+                {/* Elevator control at the visible landing */}
+                <div className="absolute bottom-8 right-4 md:right-8 lg:right-auto lg:left-1/2 lg:-translate-x-1/2 z-[45]">
+                    <ElevatorCommand direction="up" tone="cyan" floors={floors} hasJobs={jobs.length > 0} />
                 </div>
             </section>
 
@@ -45,7 +47,7 @@ export function DaNangHub({
             <section className="relative px-4 pt-48">
                 <BuildingCoreDaNang />
 
-                <div className="max-w-5xl mx-auto space-y-0 pb-24">
+                <div ref={floors} className="max-w-5xl mx-auto space-y-0 pb-24">
                     {ascendingJobs.map((job) => (
                         <JobFloorDaNang
                             key={job.id}

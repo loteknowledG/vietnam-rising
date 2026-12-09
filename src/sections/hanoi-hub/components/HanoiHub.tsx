@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+import { ElevatorCommand } from '@/shell/components/ElevatorCommand'
 import type { HanoiHubProps } from '@/../product/sections/hanoi-hub/types'
 import { BuildingCoreHanoi } from './BuildingCoreHanoi'
 import { JobFloorHanoi } from './JobFloorHanoi'
@@ -12,6 +14,7 @@ export function HanoiHub({
     jobs,
     onViewSource
 }: HanoiHubProps) {
+    const floors = useRef<HTMLDivElement>(null)
     // For a literal ascent (Ground at bottom, Summit at top), 
     // we want jobs sorted DESCENDING so they stack correctly in the DOM.
     const ascendingJobs = [...jobs].sort((a, b) => b.floorNumber - a.floorNumber)
@@ -34,10 +37,9 @@ export function HanoiHub({
                     </p>
                 </div>
 
-                {/* Ascent Indicator */}
-                <div className="absolute top-8 left-1/2 -translate-x-1/2 flex flex-col items-center">
-                    <div className="w-1 h-12 bg-amber-400 border border-amber-400 animate-bounce mb-2" />
-                    <span className="text-[10px] font-mono font-black uppercase animate-pulse text-amber-400">SCROLL UP TO ASCEND</span>
+                {/* Elevator control at the visible landing */}
+                <div className="absolute bottom-8 right-4 md:right-8 lg:right-auto lg:left-1/2 lg:-translate-x-1/2 z-[45]">
+                    <ElevatorCommand direction="up" tone="amber" floors={floors} hasJobs={jobs.length > 0} />
                 </div>
             </section>
 
@@ -62,7 +64,7 @@ export function HanoiHub({
                 <div className="relative z-10">
                     <BuildingCoreHanoi />
 
-                    <div className="max-w-5xl mx-auto space-y-0 pb-24">
+                    <div ref={floors} className="max-w-5xl mx-auto space-y-0 pb-24">
                         {ascendingJobs.map((job) => (
                             <JobFloorHanoi
                                 key={job.id}

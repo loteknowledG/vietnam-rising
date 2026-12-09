@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+import { ElevatorCommand } from '@/shell/components/ElevatorCommand'
 import type { HCMCHubProps } from '@/../product/sections/hcmc-hub/types'
 import { BuildingCore } from './BuildingCore'
 import { JobFloor } from './JobFloor'
@@ -14,6 +16,7 @@ export function HCMCHub({
     liveJobsCount,
     onViewSource
 }: HCMCHubProps) {
+    const floors = useRef<HTMLDivElement>(null)
     return (
         <div className="relative min-h-screen bg-gradient-to-b from-indigo-950 via-purple-950 to-stone-950 overflow-x-hidden text-stone-100">
             {/* City Hero / Spire Section */}
@@ -33,10 +36,9 @@ export function HCMCHub({
                     </p>
                 </div>
 
-                {/* Scroll Indicator */}
-                <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce flex flex-col items-center">
-                    <span className="text-[10px] font-mono font-black uppercase mb-2">SCROLL TO DESCEND</span>
-                    <div className="w-1 h-12 bg-lime-400 border border-stone-900" />
+                {/* Elevator control at the visible landing */}
+                <div className="absolute bottom-32 right-4 md:right-8 lg:right-auto lg:left-1/2 lg:-translate-x-1/2 z-[45]">
+                    <ElevatorCommand direction="down" tone="lime" floors={floors} hasJobs={jobs.length > 0} />
                 </div>
             </section>
 
@@ -44,7 +46,7 @@ export function HCMCHub({
             <section className="relative px-4 pb-48">
                 <BuildingCore />
 
-                <div className="max-w-5xl mx-auto space-y-0 pt-24">
+                <div ref={floors} className="max-w-5xl mx-auto space-y-0 pt-24">
                     {jobs.map((job) => (
                         <JobFloor
                             key={job.id}
